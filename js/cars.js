@@ -6334,267 +6334,169 @@ window.CAR_DATA = {
   ,
 
   /* =========================================================
-     HYUNDAI SANTA FE / SANTA FE Hybrid
-     공식 현대자동차 2026 가격표 구조
+     THE NEW SANTA FE / THE NEW SANTA FE Hybrid · 2026-12-18
+     현대자동차 공식 신형 싼타페 계약개시일 가격표 반영.
+     - 가솔린 2.5 터보 / 하이브리드 1.6 터보, 5개 트림
+     - 트림 기본가는 개별소비세 5% 기준.
+     - 하이브리드 기본가는 '친환경차 세제혜택 적용 전' 가격임.
+       2026-12-18 현재 세제혜택 적용 후 가격은 고시 대기 중.
+     - HTRAC +250만원, 6인승 +104만원, 7인승 +69만원.
+     - 단종 트림/구형 패키지 삭제 및 신형 가격·선택품목·색상 반영.
+     - H Genuine/N Performance 용품은 신형 가격표에 구체적인
+       금액이 제공되지 않아 과거 용품 가격을 재사용하지 않음.
+     - santafe.png 경로는 기존 사이트 호환을 위해 유지.
+       실제 신형 차량 사진으로 이미지 파일을 교체해야 함.
+     공식: https://www.hyundai.com/contents/repn-car/catalog/the-new-santafe_price.pdf
+           https://www.hyundai.com/contents/repn-car/catalog/the-new-santafe-hybrid_price.pdf
      ========================================================= */
   santafe: {
     brand: "HYUNDAI",
-    name: "SANTA FE",
-    displayName: "싼타페",
-    year: "2026년형 · 2026년 10월 1일 현대자동차 공식 가격표 기준",
+    name: "The new SANTA FE",
+    displayName: "더 뉴 싼타페",
+    year: "2026년 12월 18일 계약 개시 · 현대자동차 공식 가격표 기준",
     type: "중형 SUV",
     image: "santafe.png",
 
-    engineHelp: "가솔린 2.5 터보와 1.6 터보 하이브리드를 선택할 수 있습니다.",
-    trimHelp: "5인승을 기본으로 6인승/7인승을 선택할 수 있으며, 구동방식과 트림에 따라 가격이 자동 반영됩니다.",
+    engineHelp: "신형 싼타페는 2.5 터보 가솔린과 차세대 1.6 터보 하이브리드로 운영됩니다. 하이브리드는 친환경차 세제혜택 적용 전 가격이며, 세제혜택 후 가격은 환경친화적 자동차 고시 완료 후 안내 예정입니다.",
+    trimHelp: "5인승 기본가에 6인승(+1,040,000원)·7인승(+690,000원), HTRAC(+2,500,000원), 유상 외장색·선택품목을 합산합니다. 트림별 기본 품목과 선택 가능 품목이 달라집니다. 개별소비세 5% 기준이며 하이브리드는 친환경차 세제혜택 적용 전 가격입니다.",
     tax: { rate: 0.07, vatIncluded: true },
 
     engines: [
-      { id:"gas25", name:"가솔린 2.5 터보", price:0, sub:"스마트스트림 가솔린 2.5 터보 · 습식 8단 DCT" },
-      { id:"hev16", name:"하이브리드 1.6 터보", price:0, sub:"1.6 터보 하이브리드 · 6단 자동변속기 · 세제혜택 후 가격 기준" }
+      { id:"gas25", name:"가솔린 2.5 터보", price:0, sub:"스마트스트림 2.5 터보 · 습식 8단 DCT" },
+      { id:"hev16", name:"하이브리드 1.6 터보", price:0, sub:"차세대 1.6 터보 하이브리드 · 6단 자동변속기 · 세제혜택 전" }
     ],
 
     seats: [
       { id:"5", name:"5인승", price:0, sub:"기본" },
-      { id:"6", name:"6인승", price:1040000, sub:"+1,040,000원" },
-      { id:"7", name:"7인승", price:690000, sub:"+690,000원" }
+      { id:"6", name:"6인승", price:1040000, sub:"+1,040,000원 · 2열 전동 독립시트 및 3열 시트" },
+      { id:"7", name:"7인승", price:690000, sub:"+690,000원 · 3열 시트" }
     ],
 
     drivesByEngine: {
       gas25: [
-        { id:"2wd", name:"2WD", price:0, sub:"전륜구동" },
-        { id:"htrac", name:"HTRAC", price:2230000, sub:"+2,230,000원 · 험로주행모드" }
+        { id:"2wd", name:"2WD", price:0, sub:"전륜구동 기본" },
+        { id:"htrac", name:"HTRAC", price:2500000, sub:"+2,500,000원 · HTRAC 및 험로주행모드" }
       ],
       hev16: [
-        { id:"2wd", name:"2WD", price:0, sub:"하이브리드 2WD" },
-        { id:"awd", name:"AWD", price:3230000, sub:"공식 AWD 가격표의 트림별 차액 +3,230,000원" }
+        { id:"2wd", name:"2WD", price:0, sub:"하이브리드 전륜구동 기본" },
+        { id:"awd", name:"HTRAC (AWD)", price:2500000, sub:"+2,500,000원 · HTRAC 및 험로주행모드" }
       ]
     },
 
     trimsByEngine: {
       gas25: [
-        { id:"exclusive", name:"익스클루시브", price:36570000 },
-        { id:"prestige", name:"프레스티지", price:39440000 },
-        { id:"hpick", name:"H-Pick", price:42090000 },
-        { id:"blackexterior", name:"Black Exterior", price:42440000 },
-        { id:"calligraphy", name:"캘리그래피", price:45470000 },
-        { id:"blackink", name:"Black Ink", price:45470000 }
+        { id:"exclusive", name:"익스클루시브", price:38560000, sub:"개별소비세 5%" },
+        { id:"hpick", name:"H-Pick", price:42290000, sub:"개별소비세 5% · 17인치 플레오스 커넥트 기본" },
+        { id:"xrt", name:"XRT", price:43790000, sub:"개별소비세 5% · XRT 전용 외장·내장" },
+        { id:"calligraphy", name:"캘리그래피", price:48090000, sub:"개별소비세 5% · 나파가죽·전용 디자인" },
+        { id:"blackink", name:"블랙 잉크", price:48590000, sub:"개별소비세 5% · 블랙 잉크 전용 디자인" }
       ],
       hev16: [
-        { id:"exclusive", name:"익스클루시브", price:40220000, sub:"2WD · 세제혜택 후" },
-        { id:"prestige", name:"프레스티지", price:43090000, sub:"2WD · 세제혜택 후" },
-        { id:"hpick", name:"H-Pick", price:45730000, sub:"2WD · 세제혜택 후" },
-        { id:"blackexterior", name:"Black Exterior", price:46080000, sub:"2WD · 세제혜택 후" },
-        { id:"calligraphy", name:"캘리그래피", price:48770000, sub:"2WD · 세제혜택 후" },
-        { id:"blackink", name:"Black Ink", price:48770000, sub:"2WD · 세제혜택 후" }
+        { id:"exclusive", name:"익스클루시브", price:43140000, sub:"세제혜택 적용 전 · 고시 후 최종가격 안내" },
+        { id:"hpick", name:"H-Pick", price:46930000, sub:"세제혜택 적용 전 · 고시 후 최종가격 안내" },
+        { id:"xrt", name:"XRT", price:48430000, sub:"세제혜택 적용 전 · 고시 후 최종가격 안내" },
+        { id:"calligraphy", name:"캘리그래피", price:52390000, sub:"세제혜택 적용 전 · 고시 후 최종가격 안내" },
+        { id:"blackink", name:"블랙 잉크", price:52890000, sub:"세제혜택 적용 전 · 고시 후 최종가격 안내" }
       ]
     },
 
     colors: [
-      { id:"abyss_black", name:"어비스 블랙 펄", price:0, color:"#111214" },
-      { id:"cyber_sage", name:"사이버 세이지 펄", price:0, color:"#7d8278", excludedTrims:["blackexterior","blackink"] },
-      { id:"terracotta_orange", name:"테라코타 오렌지", price:0, color:"#9a563d", excludedTrims:["blackexterior","blackink"] },
-      { id:"magnetic_gray", name:"마그네틱 그레이 메탈릭", price:0, color:"#55595b", excludedTrims:["blackexterior","blackink"] },
-      { id:"creamy_white", name:"크리미 화이트 펄", price:0, color:"#f0efe9" },
-      { id:"earthy_brass_matte", name:"얼씨 브레스 메탈릭 (매트)", price:200000, color:"#807766", excludedTrims:["blackexterior","blackink"] },
-      { id:"ocada_green", name:"오카도 그린 펄", price:0, color:"#39483f", excludedTrims:["blackexterior","blackink"] },
-      { id:"pebble_blue", name:"페블 블루 펄", price:0, color:"#64737d", excludedTrims:["blackexterior","blackink"] },
-      { id:"creamy_white_matte", name:"크리미 화이트 매트", price:200000, color:"#e7e4dc", allowedTrims:["blackink"] }
+      { id:"creamy_white", code:"WW2", name:"크리미 화이트 펄", price:100000, color:"#f4f2ea" },
+      { id:"creamy_white_matte", code:"WWM", name:"크리미 화이트 매트", price:300000, color:"#e6e3da", note:"무광" },
+      { id:"quantum_silver", code:"QGP", name:"퀀텀 실버 펄", price:0, color:"#9da8ac", excludedTrims:["blackink"] },
+      { id:"ecotronic_gray", code:"PE2", name:"에코트로닉 그레이 펄", price:0, color:"#676f72", excludedTrims:["blackink"] },
+      { id:"ecotronic_gray_matte", code:"NET", name:"에코트로닉 그레이 매트", price:300000, color:"#777e7d", note:"무광", excludedTrims:["blackink"] },
+      { id:"mudstone_gray", code:"STG", name:"머드스톤 그레이 메탈릭", price:0, color:"#58595a", excludedTrims:["blackink"] },
+      { id:"agave_green", code:"GPA", name:"아가베 그린 메탈릭", price:0, color:"#465447", excludedTrims:["blackink"] },
+      { id:"baja_sand", code:"SSB", name:"바하 샌드", price:0, color:"#b8ac93", excludedTrims:["blackink"] },
+      { id:"abyss_black", code:"A2B", name:"어비스 블랙 펄", price:0, color:"#141517" }
     ],
+
+    // 신형 PDF는 내장색 7종을 안내하나 기존 estimate.js의 내장 선택 UI 지원은 별도임.
+    // XRT는 전용 인조가죽 2종, 블랙 잉크는 전용 블랙 원톤만 적용 가능.
+    interiorColorsByTrim: {
+      exclusive: ["블랙 원톤", "머드 그레이/슈퍼소닉 그레이 투톤"],
+      hpick: ["블랙 원톤", "머드 그레이/슈퍼소닉 그레이 투톤", "블랙/인레이 소일 브라운 투톤(인테리어 디자인 선택 시)", "블랙/아가베 그린 투톤(인테리어 디자인 선택 시)"],
+      xrt: ["XRT 전용 블랙 원톤", "XRT 전용 블랙/인레이 소일 브라운 투톤"],
+      calligraphy: ["블랙 원톤", "블랙/인레이 소일 브라운 투톤", "블랙/아가베 그린 투톤"],
+      blackink: ["블랙 잉크 전용 블랙 원톤"]
+    },
 
     optionsByEngine: {
       gas25: {
         exclusive: [
-          { id:"builtincam", name:"빌트인 캠 2, 증강현실 내비게이션", price:450000 },
-          { id:"sunroof_rack", name:"듀얼와이드선루프 + 루프랙", price:990000 },
-          { id:"passenger8", name:"동승석 8way 전동시트", price:200000 },
-          { id:"hud", name:"헤드업 디스플레이", price:590000 },
-          { id:"parking1", name:"파킹 어시스트 플러스Ⅰ", price:1190000, excludes:["best1"] },
-          { id:"platinum1", name:"플래티넘Ⅰ", price:450000, excludes:["best1"] },
-          { id:"best1", name:"베스트 셀렉션Ⅰ", price:1500000, excludes:["parking1","platinum1"] },
-
-            { id:"air_cleaner", name:"H Genuine Accessories · 빌트인 공기청정기 2.0", price:530000 },
-            { id:"lifestyle", name:"H Genuine Accessories · 라이프 스타일", price:490000 },
-            { id:"sidestep", name:"H Genuine Accessories · 사이드스텝", price:400000, excludes:["black_sidestep"] },
-            { id:"black_sidestep", name:"H Genuine Accessories · 블랙 사이드스텝", price:450000, excludes:["sidestep"] },
-            { id:"mat1", name:"H Genuine Accessories · 프로텍션 매트 패키지 Ⅰ", price:230000, excludes:["mat2"] },
-            { id:"mat2", name:"H Genuine Accessories · 프로텍션 매트 패키지 Ⅱ", price:150000, excludes:["mat1"] },
-            { id:"luggage", name:"H Genuine Accessories · 러기지 패키지", price:120000 }
-        ],
-        prestige: [
-          { id:"builtincam", name:"빌트인 캠 2, 증강현실 내비게이션", price:450000 },
-          { id:"sunroof", name:"듀얼와이드선루프", price:890000 },
-          { id:"hud", name:"헤드업 디스플레이", price:590000 },
-          { id:"seatplus", name:"시트플러스", price:740000 },
-          { id:"parking1", name:"파킹 어시스트 플러스Ⅰ", price:1190000 },
-          { id:"design1", name:"디자인 플러스Ⅰ", price:1350000 },
-
-            { id:"air_cleaner", name:"H Genuine Accessories · 빌트인 공기청정기 2.0", price:530000 },
-            { id:"lifestyle", name:"H Genuine Accessories · 라이프 스타일", price:490000 },
-            { id:"sidestep", name:"H Genuine Accessories · 사이드스텝", price:400000, excludes:["black_sidestep"] },
-            { id:"black_sidestep", name:"H Genuine Accessories · 블랙 사이드스텝", price:450000, excludes:["sidestep"] },
-            { id:"mat1", name:"H Genuine Accessories · 프로텍션 매트 패키지 Ⅰ", price:230000, excludes:["mat2"] },
-            { id:"mat2", name:"H Genuine Accessories · 프로텍션 매트 패키지 Ⅱ", price:150000, excludes:["mat1"] },
-            { id:"luggage", name:"H Genuine Accessories · 러기지 패키지", price:120000 }
+          { id:"pleos17", name:"플레오스 커넥트 17인치", price:750000, note:"멀티존 음성 wake up 포함" },
+          { id:"hud", name:"헤드업 디스플레이", price:650000, requires:"pleos17", note:"플레오스 커넥트 17인치 선행" },
+          { id:"builtincam", name:"빌트인 캠 2 Plus", price:700000, requires:"pleos17", note:"플레오스 커넥트 17인치 선행 · 실시간 영상 보기 지원" },
+          { id:"platinum", name:"플래티넘", price:600000, note:"디지털 키 2 · 듀얼 스마트폰 무선 충전" },
+          { id:"sunroof_rack", name:"듀얼 와이드 선루프 + 루프랙", price:1200000 },
+          { id:"exterior", name:"익스테리어 디자인", price:1050000, note:"20인치 휠, 전면 LED 센터램프, 다이내믹 웰컴 라이트" }
         ],
         hpick: [
-          { id:"builtincam", name:"빌트인 캠 2, 증강현실 내비게이션", price:450000 },
-          { id:"sunroof", name:"듀얼와이드선루프", price:890000 },
-          { id:"bose", name:"BOSE 프리미엄 사운드", price:640000 },
-          { id:"wheel20", name:"20인치 휠 & 타이어", price:490000 },
-          { id:"alcon20", name:"N Performance · 알콘 모노블록 브레이크 & 20인치 휠 패키지", price:2700000, excludes:["blackwheel20"] },
-          { id:"blackwheel20", name:"N Performance · 20인치 블랙 휠", price:800000, excludes:["alcon20"] },
-
-            { id:"air_cleaner", name:"H Genuine Accessories · 빌트인 공기청정기 2.0", price:530000 },
-            { id:"lifestyle", name:"H Genuine Accessories · 라이프 스타일", price:490000 },
-            { id:"sidestep", name:"H Genuine Accessories · 사이드스텝", price:400000, excludes:["black_sidestep"] },
-            { id:"black_sidestep", name:"H Genuine Accessories · 블랙 사이드스텝", price:450000, excludes:["sidestep"] },
-            { id:"mat1", name:"H Genuine Accessories · 프로텍션 매트 패키지 Ⅰ", price:230000, excludes:["mat2"] },
-            { id:"mat2", name:"H Genuine Accessories · 프로텍션 매트 패키지 Ⅱ", price:150000, excludes:["mat1"] },
-            { id:"luggage", name:"H Genuine Accessories · 러기지 패키지", price:120000 }
+          { id:"sunroof", name:"듀얼 와이드 선루프", price:1100000 },
+          { id:"builtincam", name:"빌트인 캠 2 Plus", price:700000, note:"실시간 영상 보기 지원" },
+          { id:"digitalkey", name:"디지털 키 2", price:400000 },
+          { id:"bose", name:"BOSE 프리미엄 사운드", price:700000, note:"12스피커·외장 앰프" },
+          { id:"comfort", name:"컴포트", price:950000, note:"에르고 모션 시트, 1열 릴렉션 컴포트 시트 등" },
+          { id:"exterior", name:"익스테리어 디자인", price:1050000, note:"20인치 휠, 전면 LED 센터램프, 다이내믹 웰컴 라이트" },
+          { id:"interior", name:"인테리어 디자인", price:950000, note:"천연가죽 시트·스웨이드 내장재·앰비언트 무드램프 등" }
         ],
-        blackexterior: [
-          { id:"builtincam", name:"빌트인 캠 2, 증강현실 내비게이션", price:450000 },
-          { id:"sunroof", name:"듀얼와이드선루프", price:890000 },
-          { id:"bose", name:"BOSE 프리미엄 사운드", price:640000 },
-          { id:"wheel20", name:"20인치 휠 & 타이어", price:490000 },
-
-            { id:"air_cleaner", name:"H Genuine Accessories · 빌트인 공기청정기 2.0", price:530000 },
-            { id:"lifestyle", name:"H Genuine Accessories · 라이프 스타일", price:490000 },
-            { id:"sidestep", name:"H Genuine Accessories · 사이드스텝", price:400000, excludes:["black_sidestep"] },
-            { id:"black_sidestep", name:"H Genuine Accessories · 블랙 사이드스텝", price:450000, excludes:["sidestep"] },
-            { id:"mat1", name:"H Genuine Accessories · 프로텍션 매트 패키지 Ⅰ", price:230000, excludes:["mat2"] },
-            { id:"mat2", name:"H Genuine Accessories · 프로텍션 매트 패키지 Ⅱ", price:150000, excludes:["mat1"] },
-            { id:"luggage", name:"H Genuine Accessories · 러기지 패키지", price:120000 }
+        xrt: [
+          { id:"sunroof", name:"듀얼 와이드 선루프", price:1100000 },
+          { id:"builtincam", name:"빌트인 캠 2 Plus", price:700000, note:"실시간 영상 보기 지원" },
+          { id:"digitalkey", name:"디지털 키 2", price:400000 },
+          { id:"bose", name:"BOSE 프리미엄 사운드", price:700000, note:"12스피커·외장 앰프" },
+          { id:"comfort", name:"컴포트", price:950000, note:"운전석 에르고 모션 시트 등" }
         ],
         calligraphy: [
-          { id:"builtincam", name:"빌트인 캠 2, 증강현실 내비게이션", price:450000 },
-          { id:"sunroof", name:"듀얼와이드선루프", price:890000 },
-          { id:"bose", name:"BOSE 프리미엄 사운드", price:640000 },
-          { id:"film1", name:"H Genuine Accessories · 차량 보호 필름Ⅰ", price:410000 },
-          { id:"film2", name:"H Genuine Accessories · 차량 보호 필름Ⅱ", price:400000 },
-          { id:"alcon21", name:"N Performance · 알콘 모노블록 브레이크 & 21인치 휠 패키지", price:2750000, excludes:["blackwheel21"] },
-          { id:"blackwheel21", name:"N Performance · 21인치 블랙 휠", price:850000, excludes:["alcon21"] },
-
-            { id:"air_cleaner", name:"H Genuine Accessories · 빌트인 공기청정기 2.0", price:530000 },
-            { id:"lifestyle", name:"H Genuine Accessories · 라이프 스타일", price:490000 },
-            { id:"sidestep", name:"H Genuine Accessories · 사이드스텝", price:400000, excludes:["black_sidestep"] },
-            { id:"black_sidestep", name:"H Genuine Accessories · 블랙 사이드스텝", price:450000, excludes:["sidestep"] },
-            { id:"mat1", name:"H Genuine Accessories · 프로텍션 매트 패키지 Ⅰ", price:230000, excludes:["mat2"] },
-            { id:"mat2", name:"H Genuine Accessories · 프로텍션 매트 패키지 Ⅱ", price:150000, excludes:["mat1"] },
-            { id:"luggage", name:"H Genuine Accessories · 러기지 패키지", price:120000 }
+          { id:"sunroof", name:"듀얼 와이드 선루프", price:1100000 },
+          { id:"builtincam", name:"빌트인 캠 2 Plus", price:700000, note:"실시간 영상 보기 지원" },
+          { id:"bose", name:"BOSE 프리미엄 사운드", price:700000, note:"12스피커·외장 앰프" },
+          { id:"digitalmirror", name:"디지털 센터 미러", price:600000 }
         ],
         blackink: [
-          { id:"builtincam", name:"빌트인 캠 2, 증강현실 내비게이션", price:450000 },
-          { id:"sunroof", name:"듀얼와이드선루프", price:890000 },
-          { id:"bose", name:"BOSE 프리미엄 사운드", price:640000 },
-          { id:"blackinkplus", name:"블랙잉크 플러스", price:940000 },
-          { id:"film1", name:"H Genuine Accessories · 차량 보호 필름Ⅰ", price:410000 },
-          { id:"film2", name:"H Genuine Accessories · 차량 보호 필름Ⅱ", price:400000 },
-
-            { id:"air_cleaner", name:"H Genuine Accessories · 빌트인 공기청정기 2.0", price:530000 },
-            { id:"lifestyle", name:"H Genuine Accessories · 라이프 스타일", price:490000 },
-            { id:"sidestep", name:"H Genuine Accessories · 사이드스텝", price:400000, excludes:["black_sidestep"] },
-            { id:"black_sidestep", name:"H Genuine Accessories · 블랙 사이드스텝", price:450000, excludes:["sidestep"] },
-            { id:"mat1", name:"H Genuine Accessories · 프로텍션 매트 패키지 Ⅰ", price:230000, excludes:["mat2"] },
-            { id:"mat2", name:"H Genuine Accessories · 프로텍션 매트 패키지 Ⅱ", price:150000, excludes:["mat1"] },
-            { id:"luggage", name:"H Genuine Accessories · 러기지 패키지", price:120000 }
+          { id:"sunroof", name:"듀얼 와이드 선루프", price:1100000 },
+          { id:"builtincam", name:"빌트인 캠 2 Plus", price:700000, note:"실시간 영상 보기 지원" },
+          { id:"bose", name:"BOSE 프리미엄 사운드", price:700000, note:"12스피커·외장 앰프" },
+          { id:"digitalmirror", name:"디지털 센터 미러", price:600000 }
         ]
       },
-
       hev16: {
         exclusive: [
-          { id:"builtincam", name:"빌트인 캠 2, 증강현실 내비게이션", price:450000 },
-          { id:"sunroof_rack", name:"듀얼와이드선루프 + 루프랙", price:990000 },
-          { id:"passenger8", name:"동승석 8way 전동시트", price:200000 },
-          { id:"hud", name:"헤드업 디스플레이", price:590000 },
-          { id:"parking1", name:"파킹 어시스트 플러스Ⅰ", price:1190000, excludes:["best1"] },
-          { id:"platinum1", name:"플래티넘Ⅰ", price:450000, excludes:["best1"] },
-          { id:"best1", name:"베스트 셀렉션Ⅰ", price:1500000, excludes:["parking1","platinum1"] },
-
-            { id:"air_cleaner", name:"H Genuine Accessories · 빌트인 공기청정기 2.0", price:530000 },
-            { id:"lifestyle", name:"H Genuine Accessories · 라이프 스타일", price:490000 },
-            { id:"sidestep", name:"H Genuine Accessories · 사이드스텝", price:400000, excludes:["black_sidestep"] },
-            { id:"black_sidestep", name:"H Genuine Accessories · 블랙 사이드스텝", price:450000, excludes:["sidestep"] },
-            { id:"mat1", name:"H Genuine Accessories · 프로텍션 매트 패키지 Ⅰ", price:230000, excludes:["mat2"] },
-            { id:"mat2", name:"H Genuine Accessories · 프로텍션 매트 패키지 Ⅱ", price:150000, excludes:["mat1"] },
-            { id:"luggage", name:"H Genuine Accessories · 러기지 패키지", price:120000 }
-        ],
-        prestige: [
-          { id:"builtincam", name:"빌트인 캠 2, 증강현실 내비게이션", price:450000 },
-          { id:"sunroof", name:"듀얼와이드선루프", price:890000 },
-          { id:"hud", name:"헤드업 디스플레이", price:590000 },
-          { id:"seatplus", name:"시트플러스", price:740000 },
-          { id:"parking1", name:"파킹 어시스트 플러스Ⅰ", price:1190000 },
-          { id:"design1", name:"디자인 플러스Ⅰ", price:1350000 },
-          { id:"wheel20", name:"20인치 휠 & 타이어", price:490000 },
-
-            { id:"air_cleaner", name:"H Genuine Accessories · 빌트인 공기청정기 2.0", price:530000 },
-            { id:"lifestyle", name:"H Genuine Accessories · 라이프 스타일", price:490000 },
-            { id:"sidestep", name:"H Genuine Accessories · 사이드스텝", price:400000, excludes:["black_sidestep"] },
-            { id:"black_sidestep", name:"H Genuine Accessories · 블랙 사이드스텝", price:450000, excludes:["sidestep"] },
-            { id:"mat1", name:"H Genuine Accessories · 프로텍션 매트 패키지 Ⅰ", price:230000, excludes:["mat2"] },
-            { id:"mat2", name:"H Genuine Accessories · 프로텍션 매트 패키지 Ⅱ", price:150000, excludes:["mat1"] },
-            { id:"luggage", name:"H Genuine Accessories · 러기지 패키지", price:120000 }
+          { id:"pleos17", name:"플레오스 커넥트 17인치", price:750000, note:"멀티존 음성 wake up 포함" },
+          { id:"hud", name:"헤드업 디스플레이", price:650000, requires:"pleos17", note:"플레오스 커넥트 17인치 선행" },
+          { id:"builtincam", name:"빌트인 캠 2 Plus", price:700000, requires:"pleos17", note:"플레오스 커넥트 17인치 선행 · 실시간 영상 보기 지원" },
+          { id:"platinum", name:"플래티넘", price:600000, note:"디지털 키 2 · 듀얼 스마트폰 무선 충전" },
+          { id:"sunroof_rack", name:"듀얼 와이드 선루프 + 루프랙", price:1200000 },
+          { id:"exterior", name:"익스테리어 디자인", price:1050000, note:"20인치 휠, 전면 LED 센터램프, 다이내믹 웰컴 라이트" }
         ],
         hpick: [
-          { id:"builtincam", name:"빌트인 캠 2, 증강현실 내비게이션", price:450000 },
-          { id:"sunroof", name:"듀얼와이드선루프", price:890000 },
-          { id:"bose", name:"BOSE 프리미엄 사운드", price:640000 },
-          { id:"wheel20", name:"20인치 휠 & 타이어", price:490000 },
-
-            { id:"air_cleaner", name:"H Genuine Accessories · 빌트인 공기청정기 2.0", price:530000 },
-            { id:"lifestyle", name:"H Genuine Accessories · 라이프 스타일", price:490000 },
-            { id:"sidestep", name:"H Genuine Accessories · 사이드스텝", price:400000, excludes:["black_sidestep"] },
-            { id:"black_sidestep", name:"H Genuine Accessories · 블랙 사이드스텝", price:450000, excludes:["sidestep"] },
-            { id:"mat1", name:"H Genuine Accessories · 프로텍션 매트 패키지 Ⅰ", price:230000, excludes:["mat2"] },
-            { id:"mat2", name:"H Genuine Accessories · 프로텍션 매트 패키지 Ⅱ", price:150000, excludes:["mat1"] },
-            { id:"luggage", name:"H Genuine Accessories · 러기지 패키지", price:120000 }
+          { id:"sunroof", name:"듀얼 와이드 선루프", price:1100000 },
+          { id:"builtincam", name:"빌트인 캠 2 Plus", price:700000, note:"실시간 영상 보기 지원" },
+          { id:"digitalkey", name:"디지털 키 2", price:400000 },
+          { id:"bose", name:"BOSE 프리미엄 사운드", price:700000, note:"12스피커·외장 앰프" },
+          { id:"comfort", name:"컴포트", price:950000, note:"에르고 모션 시트, 1열 릴렉션 컴포트 시트 등" },
+          { id:"exterior", name:"익스테리어 디자인", price:1050000, note:"20인치 휠, 전면 LED 센터램프, 다이내믹 웰컴 라이트" },
+          { id:"interior", name:"인테리어 디자인", price:950000, note:"천연가죽 시트·스웨이드 내장재·앰비언트 무드램프 등" }
         ],
-        blackexterior: [
-          { id:"builtincam", name:"빌트인 캠 2, 증강현실 내비게이션", price:450000 },
-          { id:"sunroof", name:"듀얼와이드선루프", price:890000 },
-          { id:"bose", name:"BOSE 프리미엄 사운드", price:640000 },
-          { id:"wheel20", name:"20인치 휠 & 타이어", price:490000 },
-
-            { id:"air_cleaner", name:"H Genuine Accessories · 빌트인 공기청정기 2.0", price:530000 },
-            { id:"lifestyle", name:"H Genuine Accessories · 라이프 스타일", price:490000 },
-            { id:"sidestep", name:"H Genuine Accessories · 사이드스텝", price:400000, excludes:["black_sidestep"] },
-            { id:"black_sidestep", name:"H Genuine Accessories · 블랙 사이드스텝", price:450000, excludes:["sidestep"] },
-            { id:"mat1", name:"H Genuine Accessories · 프로텍션 매트 패키지 Ⅰ", price:230000, excludes:["mat2"] },
-            { id:"mat2", name:"H Genuine Accessories · 프로텍션 매트 패키지 Ⅱ", price:150000, excludes:["mat1"] },
-            { id:"luggage", name:"H Genuine Accessories · 러기지 패키지", price:120000 }
+        xrt: [
+          { id:"sunroof", name:"듀얼 와이드 선루프", price:1100000 },
+          { id:"builtincam", name:"빌트인 캠 2 Plus", price:700000, note:"실시간 영상 보기 지원" },
+          { id:"digitalkey", name:"디지털 키 2", price:400000 },
+          { id:"bose", name:"BOSE 프리미엄 사운드", price:700000, note:"12스피커·외장 앰프" },
+          { id:"comfort", name:"컴포트", price:950000, note:"운전석 에르고 모션 시트 등" }
         ],
         calligraphy: [
-          { id:"builtincam", name:"빌트인 캠 2, 증강현실 내비게이션", price:450000 },
-          { id:"sunroof", name:"듀얼와이드선루프", price:890000 },
-          { id:"bose", name:"BOSE 프리미엄 사운드", price:640000 },
-          { id:"film1", name:"H Genuine Accessories · 차량 보호 필름Ⅰ", price:410000 },
-          { id:"film2", name:"H Genuine Accessories · 차량 보호 필름Ⅱ", price:400000 },
-
-            { id:"air_cleaner", name:"H Genuine Accessories · 빌트인 공기청정기 2.0", price:530000 },
-            { id:"lifestyle", name:"H Genuine Accessories · 라이프 스타일", price:490000 },
-            { id:"sidestep", name:"H Genuine Accessories · 사이드스텝", price:400000, excludes:["black_sidestep"] },
-            { id:"black_sidestep", name:"H Genuine Accessories · 블랙 사이드스텝", price:450000, excludes:["sidestep"] },
-            { id:"mat1", name:"H Genuine Accessories · 프로텍션 매트 패키지 Ⅰ", price:230000, excludes:["mat2"] },
-            { id:"mat2", name:"H Genuine Accessories · 프로텍션 매트 패키지 Ⅱ", price:150000, excludes:["mat1"] },
-            { id:"luggage", name:"H Genuine Accessories · 러기지 패키지", price:120000 }
+          { id:"sunroof", name:"듀얼 와이드 선루프", price:1100000 },
+          { id:"builtincam", name:"빌트인 캠 2 Plus", price:700000, note:"실시간 영상 보기 지원" },
+          { id:"bose", name:"BOSE 프리미엄 사운드", price:700000, note:"12스피커·외장 앰프" },
+          { id:"digitalmirror", name:"디지털 센터 미러", price:600000 }
         ],
         blackink: [
-          { id:"builtincam", name:"빌트인 캠 2, 증강현실 내비게이션", price:450000 },
-          { id:"sunroof", name:"듀얼와이드선루프", price:890000 },
-          { id:"bose", name:"BOSE 프리미엄 사운드", price:640000 },
-          { id:"blackinkplus", name:"블랙잉크 플러스", price:940000 },
-          { id:"film1", name:"H Genuine Accessories · 차량 보호 필름Ⅰ", price:410000 },
-          { id:"film2", name:"H Genuine Accessories · 차량 보호 필름Ⅱ", price:400000 },
-
-            { id:"air_cleaner", name:"H Genuine Accessories · 빌트인 공기청정기 2.0", price:530000 },
-            { id:"lifestyle", name:"H Genuine Accessories · 라이프 스타일", price:490000 },
-            { id:"sidestep", name:"H Genuine Accessories · 사이드스텝", price:400000, excludes:["black_sidestep"] },
-            { id:"black_sidestep", name:"H Genuine Accessories · 블랙 사이드스텝", price:450000, excludes:["sidestep"] },
-            { id:"mat1", name:"H Genuine Accessories · 프로텍션 매트 패키지 Ⅰ", price:230000, excludes:["mat2"] },
-            { id:"mat2", name:"H Genuine Accessories · 프로텍션 매트 패키지 Ⅱ", price:150000, excludes:["mat1"] },
-            { id:"luggage", name:"H Genuine Accessories · 러기지 패키지", price:120000 }
+          { id:"sunroof", name:"듀얼 와이드 선루프", price:1100000 },
+          { id:"builtincam", name:"빌트인 캠 2 Plus", price:700000, note:"실시간 영상 보기 지원" },
+          { id:"bose", name:"BOSE 프리미엄 사운드", price:700000, note:"12스피커·외장 앰프" },
+          { id:"digitalmirror", name:"디지털 센터 미러", price:600000 }
         ]
       }
     }
