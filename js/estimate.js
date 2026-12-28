@@ -1,8 +1,8 @@
 /*
   카원 공용 견적 계산기
   --------------------
-  보통 이 파일은 건드리지 않아도 됩니다.
-  새 차종 추가는 cars.js에서 하세요.
+  2026-12-28 · 구성별 기본가, 복수 선행 품목, 외장·구동·내장 제한 지원
+  제조사 가격 및 조건은 cars.js에서 관리합니다.
 */
 
 
@@ -49,7 +49,28 @@ function won(number) {
 }
 
 function plusWon(number) {
-  return number ? "+" + won(number) : "0원";
+  return number > 0 ? "+" + won(number) : won(number);
+}
+
+// 조건이 겹쳐도 기본가격을 한 번만 교체합니다. 등록된 순서로 평가합니다.
+function withCurrentPrice(item) {
+  const rule = item.priceRules?.find(r =>
+    (!r.drives || r.drives.includes(state.drive)) &&
+    (!r.extra || Object.entries(r.extra).every(
+      ([key, ids]) => ids.includes(state.extra[key])
+    )) &&
+    (!r.anyOptions || r.anyOptions.some(id => state.options.has(id)))
+  );
+  if (!rule) return item;
+  return { ...item, price: rule.price, sub: rule.sub ?? item.sub };
+}
+
+function defaultColorId(colors) {
+  return (colors.find(c => c.price === 0) || colors[0])?.id ?? null;
+}
+
+function requiredOptions(item) {
+  return item.requiresAll || (item.requires ? [item.requires] : []);
 }
 
 function getItem(list, id) {
@@ -63,7 +84,7 @@ function getCurrentDrives() {
     CAR.drivesByEngine?.[state.engine] ||
     CAR.drives ||
     []
-  ).map(item => ({
+  ).filter(matchesExtraCondition).map(item => ({
     ...item,
     price: item.priceByTrim?.[state.trim] ?? item.priceBySeat?.[state.seat] ?? item.price
   }));
@@ -84,7 +105,7 @@ function getCurrentTrims() {
     CAR.trimsByEngine?.[state.engine] ||
     CAR.trims ||
     []
-  );
+  ).map(withCurrentPrice);
 }
 
 function getExtraGroups() {
@@ -92,6 +113,13 @@ function getExtraGroups() {
 }
 
 function matchesExtraCondition(item) {
+  if (item.allowedTrims && !item.allowedTrims.includes(state.trim)) return false;
+  if (item.excludedTrims?.includes(state.trim)) return false;
+  if (item.allowedDrives && !item.allowedDrives.includes(state.drive)) return false;
+  if (item.allowedColors && !item.allowedColors.includes(state.color)) return false;
+  if (item.excludedColors?.includes(state.color)) return false;
+  if (item.withOptions && !item.withOptions.every(id => state.options.has(id))) return false;
+  if (item.withoutOptions?.some(id => state.options.has(id))) return false;
   if (
     item.allowedEngines &&
     !item.allowedEngines.includes(state.engine)
@@ -182,8 +210,8 @@ function getRawCurrentOptions() {
     []
   ).filter(matchesExtraCondition).map(item => ({
     ...item,
-    price: item.priceBySeat?.[state.seat] ?? item.price
-  }));
+    price: item.priceByTrim?.[state.trim] ?? item.priceBySeat?.[state.seat] ?? item.price
+  })).map(withCurrentPrice);
 }
 
 function getCurrentOptions() {
@@ -217,7 +245,7 @@ function pruneOptionSelections(raw, selected) {
       if (
         !item ||
         included.has(id) ||
-        (item.requires && !selected.has(item.requires) && !included.has(item.requires))
+        requiredOptions(item).some(req => !selected.has(req) && !included.has(req))
       ) {
         selected.delete(id);
         removed = true;
@@ -245,7 +273,9 @@ function selectOptionWithRequirements(optionId) {
       if (other && conflicts(item, other)) next.delete(selectedId);
     }
 
-    if (item.requires && !add(item.requires)) return false;
+    for (const req of requiredOptions(item)) {
+      if (!add(req)) return false;
+    }
     for (const selectedId of next) {
       const other = byId.get(selectedId);
       if (other && conflicts(item, other)) return false;
@@ -326,16 +356,16 @@ function resetDependentSelections(preferredSeat = null) {
     state.seat = seats[0]?.id || null;
   }
 
+  const trims = getCurrentTrims();
+  state.trim = trims[0]?.id || null;
   const drives = getCurrentDrives();
   state.drive = drives[0]?.id || null;
 
-  const trims = getCurrentTrims();
-  state.trim = trims[0]?.id || null;
-
   state.options.clear();
+  state.extra = {};
 
   const colors = getAvailableColors();
-  state.color = colors[0]?.id || null;
+  state.color = defaultColorId(colors);
 
   normalizeExtraSelections();
   normalizeSelectedOptions();
@@ -447,7 +477,7 @@ function renderSimpleChoices(containerId, items, stateKey) {
     button.innerHTML = `
       <span class="choice-name">${item.name}</span>
       <span class="choice-sub">${item.sub || ""}</span>
-      ${item.price ? `<span class="choice-price">+${won(item.price)}</span>` : ""}
+      ${item.price ? `<span class="choice-price">${plusWon(item.price)}</span>` : ""}
     `;
 
     button.addEventListener("click", () => {
@@ -478,18 +508,18 @@ function renderSimpleChoices(containerId, items, stateKey) {
       }
 
       if (changed && stateKey === "seat") {
+        const trims = getCurrentTrims();
+        state.trim = trims[0]?.id || null;
         const drives = getCurrentDrives();
         if (!drives.some(drive => drive.id === state.drive)) {
           state.drive = drives[0]?.id || null;
         }
 
-        const trims = getCurrentTrims();
-        state.trim = trims[0]?.id || null;
         state.options.clear();
 
         const colors = getAvailableColors();
         if (!colors.some(color => color.id === state.color)) {
-          state.color = colors[0]?.id || null;
+          state.color = defaultColorId(colors);
         }
 
         normalizeExtraSelections();
@@ -577,6 +607,7 @@ function renderExtraGroups() {
   if (!colorCard || !optionCard) return;
 
   getExtraGroups().forEach(group => {
+    if (!getExtraGroupItems(group).length) return;
     const section =
       createExtraSection(group);
 
@@ -619,7 +650,7 @@ function renderTrims() {
 
         const availableColors = getAvailableColors();
         if (!availableColors.some(color => color.id === state.color)) {
-          state.color = availableColors[0]?.id || null;
+          state.color = defaultColorId(availableColors);
         }
 
         toast("트림이 변경되어 선택품목을 초기화했습니다.");
@@ -698,12 +729,17 @@ function renderOptions() {
         <span class="choice-name">${item.name}</span>
         ${item.note ? `<span class="dependency">${item.note}</span>` : ""}
       </div>
-      <span class="option-price">+${won(item.price)}</span>
+      <span class="option-price">${plusWon(item.price)}</span>
     `;
 
     button.addEventListener("click", () => {
       if (state.options.has(item.id)) {
         state.options.delete(item.id);
+        const drive = getItem(getCurrentDrives(), state.drive);
+        if ((drive?.requiresOptionByTrim?.[state.trim] || drive?.requiresOption) === item.id) {
+          state.drive = getCurrentDrives()[0]?.id ?? null;
+          toast("필수 품목을 해제해 기본 구동으로 변경했습니다.");
+        }
       } else {
         const addedRequirements = selectOptionWithRequirements(item.id);
         if (addedRequirements === null) {
@@ -715,9 +751,10 @@ function renderOptions() {
         }
 
         if (Array.isArray(item.excludesColors) && item.excludesColors.includes(state.color)) {
-          const safeColor = getAvailableColors().find(
+          const safeColors = getAvailableColors().filter(
             color => !item.excludesColors.includes(color.id)
           );
+          const safeColor = getItem(safeColors, defaultColorId(safeColors));
 
           if (safeColor) {
             state.color = safeColor.id;
@@ -854,6 +891,8 @@ function updateSummary() {
     currentOptions.filter(option =>
       state.options.has(option.id)
     );
+  const driveName = selectedOptions.find(o => o.driveLabel)?.driveLabel || drive?.name || "";
+  const seatName = selectedOptions.find(o => o.seatLabel)?.seatLabel || seat?.name || "";
 
   const selectedExtras =
     getSelectedExtraItems();
@@ -896,8 +935,8 @@ function updateSummary() {
     carId,
     carName: CAR.displayName,
     engine: engine?.name || "",
-    drive: drive?.name || "",
-    seat: seat?.name || "",
+    drive: driveName,
+    seat: seatName,
     trim: trim?.name || "",
     color: color?.name || "",
     options: [
@@ -913,8 +952,8 @@ function updateSummary() {
   };
 
   $("sumEngine").textContent = engine?.name || "-";
-  $("sumDrive").textContent = drive?.name || "-";
-  $("sumSeat").textContent = seat?.name || "-";
+  $("sumDrive").textContent = driveName || "-";
+  $("sumSeat").textContent = seatName || "-";
   $("sumTrim").textContent = trim?.name || "-";
   $("sumColor").textContent = color?.name || "-";
   const summaryOptions = [
@@ -958,7 +997,7 @@ function updateSummary() {
     won(tax.grandTotal);
 
   $("vehicleDescription").innerHTML =
-    `${engine?.name || ""} · ${seat?.name || ""} · ${drive?.name || ""}` +
+    `${engine?.name || ""} · ${seatName} · ${driveName}` +
     (engine?.sub ? `<br>${engine.sub}` : "");
 }
 
@@ -1135,6 +1174,24 @@ function setupInquiryUI() {
 }
 
 function renderAll() {
+  // 트림 전환 후 선택할 수 없는 구동과 필수 옵션 누락을 먼저 정리합니다.
+  const drives = getCurrentDrives();
+  const drive = getItem(drives, state.drive);
+  if (!drive) {
+    state.drive = drives[0]?.id ?? null;
+  } else {
+    const req = drive.requiresOptionByTrim?.[state.trim] || drive.requiresOption;
+    if (req && !state.options.has(req)) {
+      if (selectOptionWithRequirements(req) === null) {
+        state.drive = drives[0]?.id ?? null;
+      } else {
+        toast("구동 방식에 필요한 선택품목을 함께 적용했습니다.");
+      }
+    }
+  }
+  normalizeExtraSelections();
+  normalizeSelectedOptions();
+  normalizeExtraSelections();
   renderSimpleChoices(
     "engineList",
     CAR.engines,
@@ -1159,9 +1216,6 @@ function renderAll() {
     CAR.trimHelpByEngine?.[state.engine] ||
     CAR.trimHelp ||
     "";
-
-  normalizeExtraSelections();
-  normalizeSelectedOptions();
 
   renderTrims();
   renderColors();
